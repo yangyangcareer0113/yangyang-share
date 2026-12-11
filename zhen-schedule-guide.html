@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>甄幸福｜檔期系統 說明與操作手冊</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{--g:#173D34;--g2:#3E5E50;--gold:#C89B52;--brown:#8A5A1E;--sun:#F3D57F;--paper:#FFF8E6;--red:#B42318;--line:#EEDDB0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Noto Sans TC",sans-serif;color:var(--g);background:#FBF3DC;line-height:1.75;font-size:16px}
+.hero{background:linear-gradient(170deg,#F9E6A6 0%,#F3D57F 55%,#EBC45F 100%);padding:44px 20px 36px}
+.hero .in,.wrap{max-width:820px;margin:0 auto}
+.brand{font-size:13px;font-weight:700;letter-spacing:.3em;color:var(--brown)}
+h1{font-family:"Noto Serif TC",serif;font-weight:900;font-size:clamp(28px,5vw,40px);line-height:1.3;margin-top:6px}
+.hero p{margin-top:12px;font-size:17px;color:var(--g2)}
+.wrap{padding:8px 20px 60px}
+nav.toc{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin-top:-18px;position:relative;box-shadow:0 8px 20px rgba(23,61,52,.08)}
+nav.toc b{font-size:14px;color:var(--brown);letter-spacing:.1em}
+nav.toc ol{margin:6px 0 0 20px;columns:2;column-gap:28px;font-size:15px}
+nav.toc a{color:var(--g);text-decoration:none;border-bottom:1px dashed var(--gold)}
+section{margin-top:40px}
+h2{font-family:"Noto Serif TC",serif;font-weight:900;font-size:26px;line-height:1.35;padding-bottom:8px;border-bottom:3px solid var(--sun)}
+h2 small{display:block;font-family:"Noto Sans TC";font-size:13px;font-weight:700;letter-spacing:.2em;color:var(--brown)}
+h3{font-size:19px;font-weight:900;margin-top:22px}
+p{margin-top:10px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-top:14px}
+.big{background:var(--g);color:#FFF8E6;border-radius:18px;padding:22px;margin-top:16px}
+.big b{color:var(--sun)}
+.big .q{font-family:"Noto Serif TC",serif;font-size:21px;font-weight:900;line-height:1.5}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.cols .card{margin-top:0}
+.before{border-left:5px solid #C9A9A0}.after{border-left:5px solid var(--g)}
+.lab{font-size:13px;font-weight:900;letter-spacing:.12em;color:var(--brown)}
+ul,ol{margin:8px 0 0 22px}
+li{margin-top:4px}
+.flow{list-style:none;margin:14px 0 0;padding:0;counter-reset:f}
+.flow li{position:relative;padding:12px 14px 12px 58px;background:#fff;border:1px solid var(--line);border-radius:14px;margin-top:8px;counter-increment:f}
+.flow li::before{content:counter(f);position:absolute;left:14px;top:12px;width:30px;height:30px;border-radius:50%;background:var(--sun);color:var(--g);font-weight:900;display:flex;align-items:center;justify-content:center}
+.who{display:inline-block;font-size:12px;font-weight:900;padding:1px 9px;border-radius:999px;margin-right:6px;vertical-align:2px;white-space:nowrap}
+.w-c{background:#E7EEF7;color:#2F5D8A}.w-z{background:var(--g);color:var(--sun)}.w-a{background:#F6E2C8;color:var(--brown)}.w-p{background:#E3F0E6;color:#2E6B44}.w-s{background:#EEE;color:#555}
+table{width:100%;border-collapse:collapse;margin-top:12px;font-size:15px;background:#fff;border-radius:12px;overflow:hidden}
+th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+th{background:var(--g);color:var(--sun);font-weight:700}
+td:first-child{white-space:nowrap;font-weight:700}
+.role{border-radius:18px;padding:20px;margin-top:16px;border:2px solid}
+.role.z{border-color:var(--g);background:#fff}.role.a{border-color:var(--gold);background:#fff}.role.p{border-color:#7FB08F;background:#fff}
+.role h3{margin-top:0;font-size:21px}
+.steps{counter-reset:s;list-style:none;margin:10px 0 0;padding:0}
+.steps>li{counter-increment:s;position:relative;padding-left:34px;margin-top:10px}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:2px;width:24px;height:24px;border-radius:7px;background:var(--g);color:var(--sun);font-size:13px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.k{display:inline-block;background:#FFF3C4;border:1px solid #E5C766;border-radius:6px;padding:0 6px;font-weight:700;white-space:nowrap}
+.warn{background:#FDECEA;border-left:5px solid var(--red);border-radius:10px;padding:12px 14px;margin-top:12px;font-size:15px}
+.tip{background:#FFF8E1;border-left:5px solid var(--gold);border-radius:10px;padding:12px 14px;margin-top:12px;font-size:15px}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-top:8px}
+.faq summary{font-weight:900;cursor:pointer}
+.faq details p{font-size:15px}
+.todo li{list-style:none;margin-left:-22px;padding-left:28px;position:relative}
+.todo li::before{content:"☐";position:absolute;left:0;color:var(--brown);font-weight:900}
+.foot{margin-top:48px;font-size:13px;color:#8C7A50;text-align:center}
+a.link{color:#2F5D8A}
+@media(max-width:640px){.cols{grid-template-columns:1fr}nav.toc ol{columns:1}td:first-child{white-space:normal}table{font-size:14px}}
+@media print{body{background:#fff}.hero{padding:24px}nav.toc{box-shadow:none}section{break-inside:avoid-page}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="in">
+  <div class="brand">甄幸福收納｜內部說明</div>
+  <h1>檔期系統<br>說明與操作手冊</h1>
+  <p>給甄爺、助教們｜2026/12/11 上線</p>
+</div></header>
+
+<div class="wrap">
+<nav class="toc"><b>目錄</b>
+<ol>
+  <li><a href="#why">為什麼要做這套系統</a></li>
+  <li><a href="#flow">整條流程一張看懂</a></li>
+  <li><a href="#rules">預約規則</a></li>
+  <li><a href="#tools">系統有哪些東西</a></li>
+  <li><a href="#zhen">甄爺要做的事</a></li>
+  <li><a href="#assist">助教要做的事</a></li>
+  <li><a href="#partner">夥伴怎麼用</a></li>
+  <li><a href="#special">特殊狀況怎麼處理</a></li>
+  <li><a href="#faq">常見問題</a></li>
+  <li><a href="#todo">上線前待辦</a></li>
+</ol></nav>
+
+<!-- 1 -->
+<section id="why">
+<h2><small>01</small>為什麼要做這套系統</h2>
+<div class="big"><p class="q">客戶都臨時才預約 → 夥伴不知道這個月會有多少收入 → 焦慮、留不住人。</p>
+<p style="margin-top:10px">解法：<b>先把未來 1～3 個月的客戶排進來（付訂金鎖定日期），夥伴再依自己的時間挑案報名。</b></p></div>
+<div class="cols">
+  <div class="card before"><div class="lab">以前</div>
+  <ul><li>客戶想到才問，常常下週就要</li><li>助教每週在 LINE 發投票，統計大家哪天有空</li><li>夥伴被動等通知，月收入看運氣</li></ul></div>
+  <div class="card after"><div class="lab">現在</div>
+  <ul><li>每月 1 號開放未來兩個月檔期，客戶提前卡位</li><li>付了訂金的案子自動上「案件看板」</li><li>夥伴打開自己的專屬連結就能挑案、看到自己排了多少</li></ul></div>
+</div>
+</section>
+
+<!-- 2 -->
+<section id="flow">
+<h2><small>02</small>整條流程一張看懂</h2>
+<ol class="flow">
+  <li><span class="who w-a">助教</span>每月 1 號在官方 LINE／IG 發「開檔公告」（文案系統自動產生）</li>
+  <li><span class="who w-c">客戶</span>點連結看「檔期月曆」：每個月週末、平日還剩幾天</li>
+  <li><span class="who w-c">客戶</span>填「客戶需求表」→ 加官方 LINE、傳家中照片</li>
+  <li><span class="who w-a">助教</span>在 LINE 跟客戶確認服務日期、時數、人力（看「📊 每日人力」哪天有空）</li>
+  <li><span class="who w-c">客戶</span>付訂金</li>
+  <li><span class="who w-z">甄爺</span>在需求表回覆表那位客戶的那一列，填日期、時數、人數 → <b>打勾「已付訂金」</b></li>
+  <li><span class="who w-s">系統</span>幾秒內自動：案件上「案件看板」、每日人力重算、客戶月曆少一格</li>
+  <li><span class="who w-a">助教</span>在夥伴群組說一聲「看板有新案子」</li>
+  <li><span class="who w-p">夥伴</span>打開自己的專屬連結 → 報名</li>
+  <li><span class="who w-a">助教</span>在「📝 報名紀錄」把人改成「已錄取」→ 夥伴的看板同步顯示</li>
+</ol>
+<div class="tip">💡 真正需要「人」動手的只有三個點：<b>甄爺打勾</b>、<b>助教錄取</b>、<b>每月 1 號發公告</b>。其他都是系統自動跑。</div>
+</section>
+
+<!-- 3 -->
+<section id="rules">
+<h2><small>03</small>預約規則</h2>
+<table>
+<tr><th>項目</th><th>規則</th></tr>
+<tr><td>開放時間</td><td>每月 <b>1 號</b>開放<b>未來兩個月</b>（例：1/1 開放 3 月）</td></tr>
+<tr><td>保留日期</td><td><b>付訂金後才算數</b>，依付訂順序安排。只聊好日期、還沒付訂金的不算佔位</td></tr>
+<tr><td>最早可約</td><td>今天起算<b>後天</b></td></tr>
+<tr><td>價格</td><td>每月開檔<b>不打折</b>，靠「檔期有限」讓客戶早訂（年後早鳥 88 折／95 折是一次性活動，另計）</td></tr>
+<tr><td>每日人力上限</td><td>目前預設 <b>12 人／天</b>（全台合計），可在「⚙️ 設定」調整</td></tr>
+<tr><td>最小案子</td><td><b>2 人</b>就能出案，所以一天還剩 2 個空位，月曆就算「可預約」</td></tr>
+<tr><td>過年休息</td><td>2027/2/5（除夕）～2/10 不出案，<b>2/11 開工</b></td></tr>
+<tr><td>誰能報名</td><td>台北、新北的案子：所有夥伴都能報。<br>其他縣市：<b>優先給當地夥伴</b>；非當地夥伴也可以先報名，系統會標成「備取（非當地）」，當地人數夠就不會錄取</td></tr>
+<tr><td>隱私</td><td>每位夥伴有自己的專屬連結，<b>只看得到自己的</b>報名和出案；別人接了幾案、幾小時都看不到</td></tr>
+</table>
+</section>
+
+<!-- 4 -->
+<section id="tools">
+<h2><small>04</small>系統有哪些東西</h2>
+<table>
+<tr><th>名稱</th><th>給誰用</th><th>做什麼</th></tr>
+<tr><td>📅 檔期月曆</td><td>客戶</td><td>公開網頁，只顯示每月週末／平日還剩幾天（不露每一天、不露客戶資料）。<br><a class="link" href="https://script.google.com/macros/s/AKfycbwvJkr7lAkiloZ2r8s0OV0YCmZfARBjQCeJMGAPC8B_E4OEd1dH3uOLCO6dwvVPH19w/exec?view=open" target="_blank">打開月曆 →</a></td></tr>
+<tr><td>📝 客戶需求表</td><td>客戶</td><td>Google 表單。開頭已加「預約說明」和「點這裡看目前檔期」連結</td></tr>
+<tr><td>✅ 需求表回覆表<br>（黃色欄位）</td><td>甄爺</td><td>回覆試算表最右邊的黃色 ✅ 欄位，甄爺在這裡打勾派案</td></tr>
+<tr><td>📊 甄幸福｜檔期系統</td><td>助教</td><td>Google 試算表，後台都在這裡（分頁說明見下表）</td></tr>
+<tr><td>🙋 案件看板</td><td>夥伴</td><td>手機網頁，每人一條專屬連結，用來挑案、報名、看自己的出案</td></tr>
+</table>
+<h3>「甄幸福｜檔期系統」五個分頁</h3>
+<table>
+<tr><th>分頁</th><th>用途</th><th>誰要動</th></tr>
+<tr><td>⚙️ 設定</td><td>每日人力上限、特定日期上限（休假日填 0）</td><td>助教，偶爾</td></tr>
+<tr><td>👥 夥伴名單</td><td>夥伴、縣市、是否主整、是否啟用、個人連結</td><td>助教，有人加入／離開時</td></tr>
+<tr><td>📅 檔期案件</td><td>所有已鎖定的案子（甄爺打勾後自動進來）</td><td>平常不用動；取消時改狀態</td></tr>
+<tr><td>📝 報名紀錄</td><td>夥伴報名自動寫進來</td><td><b>助教，每天</b>（改已錄取／未錄取）</td></tr>
+<tr><td>📊 每日人力</td><td>每天排了幾人、還剩多少空間、還缺幾人</td><td>只看不改，會自動更新</td></tr>
+</table>
+<p>上方選單 <span class="k">📅 檔期系統</span> 裡有：更新每日人力、補齊案件編號、帶入已付訂金的客戶、產生開檔公告文案、從學員名單同步夥伴、產生夥伴個人連結。</p>
+</section>
+
+<!-- 5 -->
+<section id="zhen">
+<h2><small>05</small>甄爺要做的事</h2>
+<div class="role z">
+<h3>只有一件事：收到訂金 → 打勾</h3>
+<ol class="steps">
+  <li>打開「客戶需求表」的<b>回覆試算表</b>，找到那位客戶的那一列</li>
+  <li>往右滑到最後面的<b>黃色欄位</b>，填：
+    <ul><li><span class="k">✅服務日期</span>（必填）</li><li><span class="k">✅時數</span>（必填）</li><li><span class="k">✅人數</span>（必填，含主整）</li><li><span class="k">✅時段</span>（可空白＝全天）</li><li><span class="k">✅主整</span>（可空白＝待定，助教之後排）</li></ul></li>
+  <li><b>勾 <span class="k">✅已付訂金</span></b></li>
+  <li>幾秒後 <span class="k">✅檔期編號</span> 出現 Z 開頭的編號 = 已經上看板 ✓</li>
+</ol>
+<div class="tip">📌 客戶改期：直接改同一列的日期／時數／人數，看板會跟著改，不用通知助教改後台。</div>
+<div class="warn">⚠️ 勾了卻變<b>紅色</b>＝日期、時數、人數還沒填齊，案子還沒上架。填好就會自動上去。<br>⚠️ 取消打勾<b>不會</b>讓案子下架（避免手滑），要取消請通知助教。</div>
+</div>
+</section>
+
+<!-- 6 -->
+<section id="assist">
+<h2><small>06</small>助教要做的事</h2>
+<div class="role a">
+<h3>每天</h3>
+<ol class="steps">
+  <li>看「📝 報名紀錄」有沒有新的「報名中」→ 決定人選，把<span class="k">狀態</span>改成 <b>已錄取</b> 或 <b>未錄取</b>
+    <ul><li>錄取順序：當地夥伴優先；「備取（非當地）」是當地人數不夠時再補</li><li>改完夥伴的看板會同步顯示「已錄取」和時數</li></ul></li>
+  <li>有新案子上架時，在夥伴群組說一聲：「看板新增 X/X XX區的案子，有空的去報名」（<b>不要貼連結</b>，大家點自己的）</li>
+  <li>跟客戶確認日期時，先看「📊 每日人力」：<b>剩餘空間</b>黃＝快滿、紅＝超過；<b>還缺幾人</b>紅＝還要找人</li>
+</ol>
+<h3>每月 1 號</h3>
+<ol class="steps">
+  <li>選單 <span class="k">📅 檔期系統 → 產生開檔公告文案</span></li>
+  <li>跳出三段文字（數字自動算好）：
+    <ul><li>① 官方 LINE 開檔公告 → 群發</li><li>② 月中追單版 → 週末剩 3 天內時再發</li><li>③ IG 限動文字 → 加連結貼紙（貼月曆網址）</li></ul></li>
+  <li>點進框框 → ⌘／Ctrl＋A 全選 → 複製 → 貼上發出</li>
+</ol>
+<h3>偶爾</h3>
+<ul>
+  <li><b>休假日／人少的日子</b>：「⚙️ 設定」A4 以下填日期、B 欄填上限（不出案填 0）</li>
+  <li><b>新夥伴加入</b>：學員名單「協力人員合約」打 V → 選單「從學員名單同步夥伴」→ 補「縣市」→ 選單「產生夥伴個人連結」→ 用 LINE <b>私訊</b>傳給本人</li>
+  <li><b>夥伴不再接案</b>：「👥 夥伴名單」把<span class="k">啟用</span>清空（連結立刻失效；之後回來填回 V 即可）</li>
+</ul>
+</div>
+</section>
+
+<!-- 7 -->
+<section id="partner">
+<h2><small>07</small>夥伴怎麼用</h2>
+<div class="role p">
+<ol class="steps">
+  <li>打開助教私訊給你的<b>專屬連結</b>（建議釘選在 LINE 記事本）</li>
+  <li><span class="k">📅 可報名案件</span>：看日期、地區、時數、需要幾人 → 按<b>報名</b></li>
+  <li>助教確認後變<b>已錄取</b>，在 <span class="k">🙋 我的出案</span> 看到日期和時數</li>
+  <li>還沒錄取前可以自己按<b>取消</b>；<b>已錄取不能自己取消</b>，要直接私訊助教</li>
+</ol>
+<div class="warn">⚠️ 專屬連結<b>不要轉傳、不要貼群組</b>。連結就是你的身分，別人拿到就能用你的名字報名。</div>
+</div>
+</section>
+
+<!-- 8 -->
+<section id="special">
+<h2><small>08</small>特殊狀況怎麼處理</h2>
+<table>
+<tr><th>狀況</th><th>怎麼做</th></tr>
+<tr><td>客戶取消</td><td>助教到「📅 檔期案件」把那案<span class="k">狀態</span>改成「取消」→ 看板上消失、月曆空出來；並通知已錄取的夥伴</td></tr>
+<tr><td>客戶改期</td><td>甄爺改需求回覆表那一列的 ✅服務日期 → 自動同步；助教確認原本錄取的人新日期還能不能去</td></tr>
+<tr><td>已錄取夥伴臨時不能去</td><td>夥伴私訊助教 → 助教在「📝 報名紀錄」改成「已取消」→ 「還缺幾人」會變紅，再找人</td></tr>
+<tr><td>專屬連結外流</td><td>「👥 夥伴名單」把那人的<span class="k">個人代碼</span>清空 → 選單「產生夥伴個人連結」→ 舊連結失效，私訊新連結給本人</td></tr>
+<tr><td>案子沒有編號</td><td>選單「補齊案件編號」</td></tr>
+<tr><td>甄爺打勾後沒上看板</td><td>先看那格有沒有變紅（資料沒填齊）；都填了就按選單「帶入已付訂金的客戶」，系統每小時也會自動補跑一次</td></tr>
+</table>
+</section>
+
+<!-- 9 -->
+<section id="faq" class="faq">
+<h2><small>09</small>常見問題</h2>
+<details><summary>每日人力要按「更新」嗎？</summary><p>不用。甄爺打勾、改案件、改報名、改設定時都會自動重算，每小時也會再跑一次。右上角會寫「最後更新時間」。</p></details>
+<details><summary>客戶看得到哪一天有空嗎？</summary><p>看不到。月曆刻意只顯示「這個月週末剩幾天、平日剩幾天」，剩 3 天以內會變紅字。同行也看不出我們接了多少案。</p></details>
+<details><summary>開檔公告每個月要重寫嗎？</summary><p>不用。每次按「產生開檔公告文案」，月份和剩餘天數都會依當天最新狀況自動帶入，只要複製貼上。</p></details>
+<details><summary>人力上限 12 人會擋住甄爺打勾嗎？</summary><p>不會。上限只是參考：超過時「每日人力」會變紅、客戶月曆那天不再算可預約，但不會阻止任何操作。</p></details>
+<details><summary>夥伴會收到新案通知嗎？</summary><p>目前不會自動通知，所以有新案時助教在群組說一聲。之後若案量大，可以再做「新案自動推 LINE 群組」。</p></details>
+<details><summary>助教看得到所有人的報名嗎？</summary><p>看得到，全部都在「📝 報名紀錄」。只有夥伴之間彼此看不到。</p></details>
+</section>
+
+<!-- 10 -->
+<section id="todo">
+<h2><small>10</small>上線前待辦</h2>
+<ul class="todo">
+  <li><b>助教</b>：用私訊小工具，把專屬連結逐一私訊給 62 位夥伴（傳完刪檔）</li>
+  <li><b>助教</b>：在夥伴群組預告「看板上線了，連結會私訊給大家」</li>
+  <li><b>甄爺</b>：確認每日實際能出的人力上限（目前暫定 12 人）</li>
+  <li><b>待設定</b>：官方 LINE 圖文選單加「📅 查看檔期」按鈕、加好友歡迎訊息附月曆連結、IG 限動精選</li>
+  <li><b>1/1</b>：第一次按「產生開檔公告文案」，開放 3 月檔期</li>
+</ul>
+</section>
+
+<p class="foot">甄幸福｜檔期系統 v1.3　·　整理：YangYang 楊楊教練　·　2026/12/11</p>
+</div>
+</body>
+</html>
