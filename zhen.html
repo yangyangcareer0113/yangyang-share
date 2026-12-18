@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>甄幸福｜預約檔期</title>
+<meta name="description" content="甄幸福收納｜每月 1 號開放未來兩個月檔期，看看還有哪些空檔。">
+<meta property="og:title" content="甄幸福收納｜預約檔期">
+<meta property="og:description" content="每月 1 號開放未來兩個月檔期，排滿就只能等下一批。">
+<meta name="theme-color" content="#F3D57F">
+<style>
+html,body{margin:0;height:100%;background:#F9E6A6}
+iframe{border:0;width:100%;height:100vh;height:100dvh;display:block}
+.load{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;font-family:-apple-system,"PingFang TC",sans-serif;color:#173D34;font-size:16px}
+</style>
+</head>
+<body>
+<div class="load" id="load">載入中…</div>
+<iframe id="f" title="甄幸福" allow="clipboard-write"></iframe>
+<script>
+(function () {
+  var APP = 'https://script.google.com/macros/s/AKfycbwvJkr7lAkiloZ2r8s0OV0YCmZfARBjQCeJMGAPC8B_E4OEd1dH3uOLCO6dwvVPH19w/exec';
+  var q = new URLSearchParams(location.search);
+  var k = (q.get('k') || '').replace(/[^a-z0-9]/g, '');
+  var f = document.getElementById('f');
+  if (k) {
+    document.title = '甄幸福｜案件看板';
+    var m = document.createElement('meta'); m.name = 'robots'; m.content = 'noindex'; document.head.appendChild(m);
+    document.querySelector('meta[name=theme-color]').content = '#173D34';
+    document.body.style.background = '#173D34';
+    f.src = APP + '?k=' + k;
+  } else {
+    f.src = APP + '?view=open';
+  }
+  f.onload = function () { document.getElementById('load').style.display = 'none'; };
+})();
+</script>
+</body>
+</html>
