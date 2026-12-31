@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>留人診斷表</title>
+<meta name="claude:search" content="給小店老闆用的留人診斷表。針對一位員工勾選 12 題，頁面會算出四種離職原因裡哪一種最明顯，並給出這週先做的一件事和開口第一句話，下方有談話紀錄欄。深藍標題、亞麻底色，可列印。也可稱為員工留任檢核表、離職原因自我檢查。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<style>
+:root{--bg:#f5f1ea;--card:#fffdf9;--ink:#33251d;--soft:#705a44;--line:#d7c9b8;--blue:#1d4f91;--pale:#e3ebf5}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);color-scheme:light;font:16px/1.65 "Noto Sans TC","PingFang TC",sans-serif;overflow-x:clip}
+header,main,footer{padding:clamp(28px,4vw,48px) max(5vw,16px)}
+header>div,main,footer>div{max-width:1080px;margin:auto}
+main{max-width:calc(1080px + 10vw)}
+header,footer{background:var(--blue);color:#fff}
+h1{font-size:clamp(34px,6vw,50px);line-height:1.15;margin:0 0 12px;font-weight:900}
+h2{font-size:25px;line-height:1.35;margin:44px 0 6px;font-weight:900}
+h3{font-size:19px;line-height:1.4;margin:0;font-weight:700}
+p{margin:0 0 10px;text-wrap:balance}
+header p,footer p{max-width:36em}
+.note{color:var(--soft);font-size:15px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
+label.f{display:block;font-weight:700;font-size:15px}
+input[type=text],textarea{display:block;width:100%;margin-top:5px;padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);font:400 16px/1.5 inherit;font-family:inherit}
+textarea{min-height:76px;resize:vertical}
+:focus-visible{outline:3px solid #7aa5dc;outline-offset:2px}
+fieldset{border:0;margin:20px 0 0;padding:0;border-top:2px solid var(--ink)}
+.gh{display:flex;justify-content:space-between;gap:12px;padding:12px 0 6px;align-items:baseline}
+.sc{white-space:nowrap;font-weight:700}
+.q{display:grid;grid-template-columns:minmax(0,1fr) 264px;gap:16px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.o{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.o label{position:relative;cursor:pointer}
+.o input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.o span{display:grid;place-items:center;height:44px;border:1px solid var(--soft);border-radius:6px;background:var(--card);font-size:14px;white-space:nowrap}
+.o input:checked+span{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:700}
+.o input:focus-visible+span{outline:3px solid #7aa5dc;outline-offset:2px}
+#res{background:var(--pale);border-radius:10px;padding:22px;margin-top:16px}
+#say{font-size:21px;line-height:1.5;font-weight:700;margin-bottom:14px}
+.b{display:grid;grid-template-columns:11em minmax(0,1fr) 3.5em;gap:12px;align-items:center;padding:5px 0;font-size:15px}
+.b i{display:block;height:16px;background:#fff;border-radius:3px;overflow:hidden}
+.b i u{display:block;height:100%;background:var(--soft)}
+.b.top{font-weight:700}.b.top u{background:var(--blue)}
+.c{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px}
+.c.top{border:3px solid var(--blue);padding:16px}
+.c p{margin:10px 0 0}.c b{display:block;font-size:14px;color:var(--soft)}
+.k{display:inline-block}
+.tag{display:none;color:var(--blue);font-weight:700;font-size:14px}.c.top .tag{display:block}
+ul{margin:8px 0 0;padding-left:1.3em}
+button,.go{display:inline-block;min-height:44px;padding:10px 18px;border-radius:6px;border:1px solid currentColor;background:none;color:inherit;font:700 15px/1.5 inherit;font-family:inherit;cursor:pointer;text-decoration:none}
+.go{background:#fff;color:var(--blue)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+footer h2{margin-top:0}
+#sum{white-space:pre-wrap;overflow-wrap:anywhere;max-width:36em;margin-top:18px;padding:20px 22px;border:1px solid #ffffff66;border-radius:14px;background:#ffffff1a;line-height:1.8;user-select:text;-webkit-user-select:text}
+footer .go,.ln{border-radius:99px;padding:12px 24px;font-size:16px;font-weight:700}
+.ln{display:inline-block;border:2px solid #fff;color:#fff;font-weight:700;text-decoration:none;line-height:1.5}
+.sm{font-size:14px;margin-top:16px}
+@media(max-width:680px){.two,.q{grid-template-columns:minmax(0,1fr)}.q{gap:8px;padding:12px 0}.b{grid-template-columns:minmax(0,1fr) 3.5em}.b i{grid-column:1/-1;grid-row:2}}
+@media print{@page{size:A4;margin:11mm}body{font-size:12px;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}header,main,footer{padding:14px}h1{font-size:28px}h2{font-size:18px;margin-top:18px}.bar{display:none}.two{grid-template-columns:1fr 1fr;gap:10px}.q{grid-template-columns:1fr 230px;padding:4px 0}.o span{height:26px;font-size:12px}fieldset,.c,#res{break-inside:avoid}h2{break-after:avoid}textarea{min-height:50px}}
+</style>
+</head>
+<body>
+<header><div>
+<h1>留人診斷表</h1>
+<p>員工說「我有自己的規劃」，常常只是最好開口的那個理由。這張表陪你找出，他真正想走的原因可能是哪一個。</p>
+<p>一次只想一位員工，大約五分鐘。沒有及格分數，填得亂也沒關係。</p>
+<div class="bar"><button id="ex">看填寫範例</button><button id="clr">清空重填</button><button id="pr" hidden>列印</button></div>
+</div></header>
+<main>
+<h2 style="margin-top:0">先想一個人</h2>
+<p class="note">最近提離職的，或是你最怕他走的那一位。寫代號就好，內容只留在你自己的瀏覽器。</p>
+<div class="two" id="who"></div>
+<h2>這 12 件事，他有嗎？</h2>
+<p class="note">照現在的狀況選。想不起來就選「不確定」，那也是答案。有 0 分，不確定 1 分，沒有 2 分。</p>
+<div id="qs"></div>
+<h2>他最可能卡在哪裡</h2>
+<div id="res" aria-live="polite"><p id="say"></p><div id="bars"></div></div>
+<h2>這週先做一件事</h2>
+<p class="note">從分數最高的那一格開始，其他的先放著。</p>
+<div class="two" id="cards"></div>
+<h2>坐下來談的時候，照這個順序</h2>
+<p class="note">先聽懂他想去哪裡，再談留下來。順序反過來，他只會覺得你在留人手。</p>
+<div class="two" id="talk"></div>
+<h2>有三種情況，好好送他走</h2>
+<ul>
+<li>他的錢、時間和下一步都準備好了。</li>
+<li>他要的東西，店裡現在真的給不了。</li>
+<li>你想留他，只是因為怕沒有人做事。</li>
+</ul>
+<p style="margin-top:10px">這時候該談的是交接：哪天走、交給誰、哪些事要先寫下來。</p>
+</main>
+<footer><div>
+<h2>填完了，還是不知道怎麼開口？</h2>
+<p><span class="k">把下面這段複製起來，私訊傳給我。</span><span class="k">我們約 30 分鐘，一起看你的店卡在哪裡。</span></p>
+<div id="sum"></div>
+<div class="bar"><button class="go" id="cp">複製我的診斷結果</button><a class="ln" href="https://ig.me/m/yangyangcareer" target="_blank" rel="noopener">到 IG 私訊楊楊</a></div>
+<p class="sm"><span class="k">你填的內容只存在你的瀏覽器，不會傳給任何人。</span><span class="k">複製之後，由你決定要不要傳。</span></p>
+<p class="sm">楊楊教練 YangYang｜IG @yangyangcareer<br>這張表用來幫你整理想法，不是心理測驗，也不能代替你跟他談一次。</p>
+</div></footer>
+<script>
+{
+const $=i=>document.getElementById(i),K='retain-v1';
+const G=[
+{n:'看不到下一步',q:['他知道在這裡再待一年，會多學會什麼','最近三個月，我交給他一件以前沒做過的事','我說得出他未來兩三年想做什麼'],
+ s:'「我有自己的生涯規劃。」',d:'問清楚他想去哪裡，再從店裡找一件相關的工作，讓他負責一個月。',o:'「先不談留不留。你接下來最想學會的是什麼？」'},
+{n:'不知道怎樣算做好',q:['他的工作有寫下來的標準，不用等做錯才知道','遇到問題他知道該聽誰的，不會得到兩種答案','最近一個月，我具體說過他哪件事做得好'],
+ s:'「我可能不適合這份工作。」',d:'挑他最常被糾正的一件事，寫成三行：做到哪裡算完成、誰決定、出問題找誰。',o:'「這件事我以前沒講清楚，我們一起把它寫下來。」'},
+{n:'有話不敢說',q:['最近一個月我們單獨聊過，而且不是在檢討他','他提過不同的意見，我也真的調整過','他有困難時，會在撐不住之前告訴我'],
+ s:'「沒什麼，就是想休息一下。」',d:'找 20 分鐘單獨聊，只問、不反駁。聽完先處理他說的一件小事。',o:'「別害怕，想說什麼就說，沒有關係。」'},
+{n:'付出和拿到的不成比例',q:['我比過附近同類型的店，他的薪水沒有明顯偏低','他休假可以好好休，很少被臨時叫回來','別人離職留下的工作，沒有一直壓在他身上'],
+ s:'「我找到別的機會了。」',d:'列出他現在多做了哪些事。能停的先停，停不掉的，談清楚怎麼補給他。',o:'「我把你手上的事列出來了，你看有沒有漏掉的？」'}];
+const W=[['w0','他是誰（代號、做什麼工作）'],['w1','在店裡多久了'],['w2','他說出口的離職理由，或你察覺到的變化'],['w3','他如果下個月走，哪件事會先停擺']];
+const T=[['t0','他想去哪裡？「你想做的那件事，長什麼樣子？」'],['t1','他還缺什麼？錢、經驗、時間，陪他一起算一次'],['t2','留在店裡，可以先練到其中哪一樣？'],['t3','我們的約定：做什麼、做多久、哪一天回頭看']];
+const EX={a:[2,2,2,1,0,1,1,0,1,0,0,1],t:{w0:'小安，外場',w1:'一年半',w2:'說想去台北追夢，以後開咖啡店，月底離職',w3:'週末尖峰沒有人帶新人',t0:'三年內開一間自己的小咖啡店',t1:'還沒算過房租和生活費，也沒有管過進貨成本',t2:'進貨、算成本、帶一個小專案',t3:'負責新品專案三個月，三月底一起回頭看'}};
+let S={a:[],t:{}};
+const box=([i,l],area)=>`<label class="f" for="${i}">${l}${area?`<textarea id="${i}"></textarea>`:`<input type="text" id="${i}" autocomplete="off">`}</label>`;
+$('who').innerHTML=W.map(x=>box(x)).join('');
+$('talk').innerHTML=T.map(x=>box(x,1)).join('');
+$('qs').innerHTML=G.map((g,i)=>`<fieldset aria-label="${g.n}"><div class="gh"><h3>${g.n}</h3><span class="sc" id="s${i}"></span></div>${g.q.map((q,j)=>{const k=i*3+j;return `<div class="q"><div>${q}</div><div class="o" role="radiogroup" aria-label="${q}">${['有','不確定','沒有'].map((t,v)=>`<label><input type="radio" name="q${k}" id="q${k}-${v}" data-k="${k}" value="${v}"><span>${t} ${v}</span></label>`).join('')}</div></div>`}).join('')}</fieldset>`).join('');
+$('cards').innerHTML=G.map((g,i)=>`<div class="c" id="c${i}"><span class="tag">你可以從這裡開始</span><h3>${g.n}</h3><p><b>他可能會這樣說</b>${g.s}</p><p><b>這週先做</b>${g.d.replace(/[^，。：]+[，。：]/g,"<span class=k>$&</span>")}</p><p><b>開口第一句</b>${g.o}</p></div>`).join('');
+let msg='';
+const sum=(p,n,done,top)=>['留人診斷表｜我的結果',`・填了：${n} / 12 題`,...G.map((g,i)=>`・${g.n}：${[0,1,2].some(j=>S.a[i*3+j]!=null)?p[i]+' / 6':'還沒填'}`),`・最該先看：${!done?'還沒填完':top.length?top.map(i=>G[i].n).join('、'):'四格都顧到了'}`,`・他在店裡：${S.t.w1||'還沒填'}`,`・他說的理由：${S.t.w2||'還沒填'}`,'','想約 30 分鐘聊聊，這個人我該怎麼留。'].join('\n');
+const calc=()=>{
+ const pts=G.map((g,i)=>[0,1,2].reduce((s,j)=>s+(S.a[i*3+j]??0),0)),n=[...Array(12).keys()].filter(k=>S.a[k]!=null).length,un=S.a.filter(v=>v===1).length,m=Math.max(...pts),done=n===12;
+ const top=done&&m>0?G.map((g,i)=>i).filter(i=>pts[i]===m):[];
+ if(!n)msg='勾完上面 12 題，這裡會告訴你先看哪一格。';
+ else if(!done)msg=`還有 ${12-n} 題，填完再一起看。`;
+ else if(!m)msg='這四格都顧到了。如果他還是想走，就直接問他想去哪裡。';
+ else if(un>=6)msg=`你有 ${un} 題不確定。先別急著想對策，這週找他聊一次，再回來填。`;
+ else if(top.length===1)msg=`先看「${G[top[0]].n}」。`;
+ else msg=`有 ${top.length} 格同分：${top.map(i=>G[i].n).join('、')}。${top.includes(2)?'先從「有話不敢說」開始，他願意講，其他的才問得到。':'挑一格你這週做得到的開始。'}`;
+ $('say').textContent=msg;
+ $('bars').innerHTML=G.map((g,i)=>`<div class="b${top.includes(i)?' top':''}"><span>${g.n}</span><i><u style="width:${pts[i]/6*100}%"></u></i><span>${n?pts[i]+' / 6':'__ / 6'}</span></div>`).join('');
+ G.forEach((g,i)=>{const has=[0,1,2].some(j=>S.a[i*3+j]!=null);$('s'+i).textContent=(has?pts[i]:'__')+' / 6 分';$('c'+i).classList.toggle('top',top.includes(i))});
+ $('sum').textContent=sum(pts,n,done,top);
+};
+const show=()=>{document.querySelectorAll('.o input').forEach(e=>e.checked=S.a[e.dataset.k]===+e.value);[...W,...T].forEach(([i])=>$(i).value=S.t[i]||'');calc()};
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+let before=null;
+document.addEventListener('input',e=>{const x=e.target;if(x.dataset.k)S.a[x.dataset.k]=+x.value;else if(x.id)S.t[x.id]=x.value;if(!before)save();calc()});
+$('ex').onclick=()=>{if(before){S=before;before=null;$('ex').textContent='看填寫範例'}else{before=S;S=structuredClone(EX);$('ex').textContent='回到我填的'}show()};
+let arm=0;
+$('clr').onclick=()=>{if(!arm){arm=1;$('clr').textContent='再按一次就清空';setTimeout(()=>{arm=0;$('clr').textContent='清空重填'},3000);return}before=null;$('ex').textContent='看填寫範例';S={a:[],t:{}};save();show()};
+const pick=()=>{const g=getSelection(),r=document.createRange();r.selectNodeContents($('sum'));g.removeAllRanges();g.addRange(r)};
+$('cp').onclick=async()=>{let ok=0;try{await navigator.clipboard.writeText($('sum').textContent);ok=1}catch(e){pick();try{ok=document.execCommand('copy')}catch(e){}}$('cp').textContent=ok?'已複製，去私訊貼上':'已選取，請長按複製';setTimeout(()=>$('cp').textContent='複製我的診斷結果',3500)};
+if(self===top){$('pr').hidden=false;$('pr').onclick=()=>print()}
+const start=d=>{if(d?.S){S=d.S;before=d.before||null;if(before)$('ex').textContent='回到我填的'}else try{S=JSON.parse(localStorage.getItem(K))||S}catch(e){}if(location.hash==='#example'&&!before)$('ex').click();else show()};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({S,before}));
+hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script>
+</body>
+</html>
